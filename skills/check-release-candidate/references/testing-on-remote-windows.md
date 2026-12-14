@@ -1,13 +1,9 @@
----
-name: test-windows-installers
-description: Runs installer and desktop-app checks on a remote Windows machine reached over SSH - running installers and GUI apps in the interactive desktop session through a one-shot scheduled task, PowerShell 5.1 script encoding, verbose install logs, feature state after each step, and reading an app through UI Automation while the screen is locked. Use when testing an MSI or desktop build on a remote or headless Windows machine, or when a remote install or script silently does nothing.
----
-
-# Test Windows installers remotely
+# Testing on a remote Windows machine
 
 A remote shell on Windows is not a person at the desktop. Installers and windows need the interactive session, and a
 few small traps make a check fail for reasons that have nothing to do with the app. What the installer must show to
-pass: [check-release-candidate](../check-release-candidate/references/windows-installers.md).
+pass: [windows-installers.md](windows-installers.md). Everything here is
+Windows-only: skip it for other platforms.
 
 Status of each claim below: **documented** means Microsoft's documentation says it; **observed** means it was seen to
 work or fail on a real machine and has not been confirmed in public documentation. Re-check observed items on your
@@ -15,8 +11,10 @@ setup.
 
 ## Access first
 
-Use only the test account you were cleared to use, and keep the machine's other accounts off limits. Install per-user,
-within the disk allowance, and leave the account as you found it, saying what you left behind.
+Find which machine and account the project gave you for this (its instructions, Project facts if it has them). If none
+is named, ask once and write the answer down there. Use only that test account, keep the machine's other accounts off
+limits, and do not change another machine because an example here does. Install per-user, within the disk allowance,
+and leave the account as you found it, saying what you left behind.
 
 ## What an SSH session cannot do (observed)
 
@@ -41,9 +39,9 @@ PowerShell cmdlets instead, and run installers and GUI apps inside the desktop s
 
 - Run `msiexec /i <msi> /L*V <log>` from the desktop-session task, and keep the verbose log with the evidence.
 - After every step (install, repair, upgrade, uninstall, forced failure), read each feature's state with
-  `MsiQueryFeatureState` (documented). It returns values such as local, advertised, absent or unknown. Note that it
-  does not check the feature is actually reachable, so pair it with a launch check.
-- Give each build revision its own build output folder. A shared one can rebuild only part of a multi-crate project
+  `MsiQueryFeatureState` (documented). It returns values such as local, advertised, absent or unknown. It does not
+  check that the feature is reachable, so pair it with a launch check.
+- Give each build revision its own build output folder. A shared one can rebuild only part of a multi-package project
   against an older part and fail with errors that are not in the source. Before testing, confirm the log compiled every
   part, and record the executable's hash and `--version`.
 

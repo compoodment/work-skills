@@ -1,6 +1,7 @@
-# Observer pitfalls
+# Desktop app pitfalls
 
-The tool that watches the app can mislead as much as the app.
+Only for graphical desktop apps driven through accessibility queries or synthetic input. The tool that watches the app
+can mislead as much as the app.
 
 ## Timing through accessibility queries
 
@@ -21,7 +22,7 @@ The tool that watches the app can mislead as much as the app.
 - On a timeout, capture the screen and the accessibility tree first. Fix stale input but keep the original assertion.
 - For a dialog that opens or changes size, capture the first visible frame and the settled frame when the difference
   matters.
-- Before a long replay on a newer build, check shortcuts, menu paths, visible control names and the saved-file
+- Before a long replay on a newer build, check shortcuts, menu paths, visible control names and any saved-file
   inspector, so the script is not testing last week's interface.
 
 ## Drags, keys and saves

@@ -1,14 +1,15 @@
 # What a Windows installer must show to be GO
 
-Run each row on the exact installer, identified by its hash. How to run installers and GUI checks on a remote Windows
-machine: [test-windows-installers](../../test-windows-installers/SKILL.md).
+For projects that ship a Windows installer (MSI). Run each row on the exact installer, identified by its hash. How to
+run installers and GUI checks on a remote Windows machine, if the project has one:
+[testing-on-remote-windows.md](testing-on-remote-windows.md).
 
 ## Install
 
 - One entry in Installed Apps, with the right name, version and icon.
 - The Start menu finds it; no console window appears.
 - User data lives in the per-user folders, not in the install folder.
-- Read the feature state after every step and expect **Local**, for every feature including the editor. A launch from
+- Read the feature state after every step and expect **Local**, for every feature, including optional ones. A launch from
   the Start menu alone does not prove the install: old files left behind can answer the launch.
 
 ## Files
@@ -35,7 +36,8 @@ machine: [test-windows-installers](../../test-windows-installers/SKILL.md).
 
 ## The app's own checks on the installed build
 
-Open, edit, save, reopen, export, recover after a kill, native dialogs, screen-reader names, display scaling.
+The app's main workflows, for example open, edit, save, reopen, export and recover after a kill, plus native dialogs,
+screen-reader names and display scaling.
 
 ## Before it goes to a person's own machine
 

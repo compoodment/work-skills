@@ -1,6 +1,7 @@
 # Verifying the live release
 
-Examples use Git and the GitHub CLI. Adapt to your host. All steps are read-only.
+Examples use Git and the GitHub CLI. Adapt them to your host or registry (`npm view`, `pip download`, `go list -m`
+and so on). All steps are read-only.
 
 ```sh
 # 1. The tag resolves to the pinned commit (the ^{commit} peels annotated tags)

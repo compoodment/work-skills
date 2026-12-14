@@ -11,7 +11,7 @@ guidance. None of the authors endorse this pack.
 |---|---|---|
 | stress-test-ui | `break-ui` and `mobile-native` in [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT, Copyright (c) 2026 Emil Kowalski |
 | review-ui-motion | animation skills in [emilkowalski/skills](https://github.com/emilkowalski/skills); `charles-polish` and `charles-ux-animation` in [LemonFace0309/charles-skills](https://github.com/LemonFace0309/charles-skills); timing guidance from `charles-unslop` | MIT, Copyright (c) 2026 Emil Kowalski; MIT, Copyright (c) 2026 Charles Liu; `charles-unslop` is CC BY 4.0 (below) |
-| write-readmes | `charles-eli14` in [LemonFace0309/charles-skills](https://github.com/LemonFace0309/charles-skills) | MIT, Copyright (c) 2026 Charles Liu |
+| write-docs | `charles-eli14` in [LemonFace0309/charles-skills](https://github.com/LemonFace0309/charles-skills) | MIT, Copyright (c) 2026 Charles Liu |
 | design-clean-ui | `distill`, `clarify` and `quieter` in [pbakaus/impeccable](https://github.com/pbakaus/impeccable); [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) by Anthropic; [Vercel's web interface guidelines](https://vercel.com/design/guidelines) and the `vercel-labs/agent-skills` collection; the design laws in `charles-skills`; the craft tips draw on `charles-unslop` | Apache-2.0 (Impeccable, Copyright 2025 Paul Bakaus; frontend-design); MIT (`vercel-labs/agent-skills` repository licence; copyright holder not confirmed); MIT, Copyright (c) 2026 Charles Liu; `charles-unslop` CC BY 4.0 |
 | remove-ai-look | [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, through its adaptation `charles-unslop` by Charles Liu; [unslop-ui](https://github.com/felipebasurto/unslop-ui) by Felipe Basurto | CC BY 4.0 (unslop and `charles-unslop`); MIT, Copyright (c) 2026 Felipe Basurto |
 | fix-bugs | verification guidance in [obra/superpowers](https://github.com/obra/superpowers) | MIT, Copyright (c) 2025 Jesse Vincent |
@@ -20,7 +20,7 @@ Structure and facts that are not anyone's text are also credited:
 
 - The changelog layout in `ship-release` follows the Keep a Changelog convention (Added, Changed, Fixed).
 - The contrast ratios in `stress-test-ui` are from the W3C Web Content Accessibility Guidelines (WCAG 2.x).
-- The Windows Installer and PowerShell facts in `test-windows-installers` and `check-release-candidate` were checked
+- The Windows Installer and PowerShell facts in `check-release-candidate` were checked
   against Microsoft's public documentation (component codes, `MsiQueryFeatureState`, PowerShell character encoding).
   Items there marked "observed" were not found in public documentation.
 

@@ -1,58 +1,47 @@
 ---
 name: replay-user-flows
-description: Exercises complete app workflows through the real controls, checks what a person would see after each action, and reduces any failure to the smallest seeded sequence that reproduces it. Use for playtesting, simulated user sessions, whole-app passes, verifying that a bug is fixed across a UI workflow, or when a test passes but the real app misbehaves.
+description: Drives whole workflows through the real entry points (screen controls, commands, requests, chat messages) and reduces any failure to the smallest seeded sequence. Use for playtesting, simulated user sessions, whole-product passes, checking a bug fix across a workflow, or when tests pass but the real thing misbehaves.
 ---
 
 # Replay user flows
 
-Unit tests prove parts. A replay proves that a person can get from an empty window to a finished result. Choose whole
-workflows from the user guide, drive them through the real controls, and keep every run reproducible.
+Unit tests prove parts. A replay proves that a person can get from nothing to a finished result, through whatever
+people really use: the screen's controls, the command line, HTTP requests, messages to a bot, a notebook run from the
+top. Drive only what you were given, and stop only what you started.
 
-## Plan the flow
+## The work
 
-Pick complete workflows and the entry points people use. Include plausible interruptions (cancel, close, resize),
-pointer and keyboard input, undo and redo, reopening a saved file, and several documents where the app supports
-them. Vary what can get stuck or lose state.
-
-## Run it
-
-1. Start from known, disposable input. Run GUI automation on a private or virtual display, and heavy runs on a machine
-   that does not need the screen you are working on.
-2. Use real controls, the terminal or the command line. After each action, confirm it hit its intended target,
-   especially across focus changes, popovers and multiple windows.
-3. Look at visible state during and after each edit. Hunt for hangs, hidden actions, a wrong undo, edits lost after
-   reopening, and a saved file that differs from the finished result. Inject a write failure, or kill only the
-   process you started ([make-saves-durable](../make-saves-durable/SKILL.md)).
-4. Reach the same end state by pointer, by keyboard only and with reduced motion. Interrupt moving or running work
-   halfway and check that it settles.
-5. Record build, seed, actions, input, environment and the first failing assertion. Keep logs and screenshots,
+1. **Plan whole workflows** from the user guide. Include interruptions (cancel, close, resize, a timeout, a dropped
+   connection, a repeated request), each input method that exists, undo and redo, restarting and reloading saved
+   work, and several documents, users or sessions at once.
+2. **Start from known, disposable input and state** (a test account, a scratch database, a copy of the data). Run GUI
+   automation on a private or virtual display, and heavy runs on a machine that does not need the screen you are
+   working on.
+3. **After each action, confirm it hit its intended target** (across focus changes, popovers, several windows or
+   channels), then look at the visible state. Hunt for hangs, hidden actions, a wrong undo, edits lost after
+   reopening, and saved output that differs from the finished result.
+4. **Reach the same end state by each route** (pointer, keyboard only, reduced motion; menu, shortcut, command, API).
+   Interrupt moving or running work halfway and check that it settles.
+5. **Record** build, seed, actions, input, environment and the first failing assertion. Keep logs and screenshots,
    including those from failures that appear only under load.
+6. **Reduce a failure:** replay it with the same seed, then shrink it to the smallest failing sequence. Check related
+   screens or endpoints before assuming one shared cause. Add coverage at the real entry point if existing tests would
+   have missed it, then rerun the original sequence and its neighbours.
 
-## Clean up what you started
+## Traps
 
-A driver that crashes skips its own close. After every run, list the processes started from the run's binary and
-folder, stop each by process ID, and check that no window or dialog from the run is left on screen before you say the
-run has ended.
+- A driver that crashes skips its own close. After every run, list the processes started from the run's binary and
+  folder, stop each by process ID, and check that no window, dialog, port or temporary account from the run is left.
 
-## Saving, recovery and files
+## Done when
 
-Wait for the final file, then read its contents: a chooser can close while the write is still going. With several
-documents, give each edit distinct content and compare every saved file after switching, undoing or closing. After
-interrupting a disposable editor, record which recovery files existed, then verify each restored document separately.
-Open fixtures that really are in a supported format, and keep their hashes so a repeat uses the same bytes.
+The report lists scenarios, build, confirmed failures, fixes, and what did not reproduce.
 
-## Whole-app passes
+## Read more
 
-Build an inventory from the build's menus, tools, panels, dialogs, shortcuts, gestures and empty states. For each row:
-starting state, input, expected, observed. Mark rows blocked or unverified with the reason. Try disabled actions with
-their prerequisites in place. See [references/whole-app-pass.md](references/whole-app-pass.md).
-
-## Reduce a failure
-
-Replay the failure with the same seed, then shrink it to the smallest failing sequence. Check related screens before
-assuming one shared cause. Add coverage at the real entry point if existing tests would have missed it, then rerun the
-original sequence and its neighbours.
-
-Timing through accessibility queries and other observer pitfalls:
-[references/observer-pitfalls.md](references/observer-pitfalls.md). Report scenarios, build, confirmed failures, fixes
-and what did not reproduce.
+- [references/saving-and-recovery.md](references/saving-and-recovery.md): when the flow saves, exports or recovers
+  files.
+- [references/whole-app-pass.md](references/whole-app-pass.md): when covering a whole product, with an inventory of
+  every menu, command, endpoint, panel and empty state.
+- [references/desktop-app-pitfalls.md](references/desktop-app-pitfalls.md): when driving a desktop app through
+  accessibility queries.

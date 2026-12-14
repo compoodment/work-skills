@@ -1,49 +1,49 @@
 ---
 name: merge-changes
-description: Prepares reviewed commits, rebases onto the current base, runs the exact integration gate and verifies what reached the main branch and what is actually running. Use when asked to commit a finished branch, squash, run the gate, merge or land a batch of changes, or to say whether something is live.
+description: Lands a reviewed change and verifies what reached the target branch and what is actually running. Use when asked to merge, land, squash or commit a finished branch, run the checks before landing, or say whether something is live.
 ---
 
 # Merge changes
 
-Landing a change is two claims: the right commits reached the main branch, and the thing people use is running them.
-Check each, and report each.
+Landing is two claims: the right commits reached the branch the project releases from, and the thing people use is
+running them. Check and report each. How the project lands (pull requests, approvers, squash or not) is its decision:
+look in its instructions (its Project facts, if it has them). Merge, push or restart only when asked; an example here is
+not permission.
 
-## Prepare
+"The target branch" is the branch the project lands on (often `main`, but check). "The checks" are whatever must pass
+before a change lands: a CI pipeline, a script, or a list you run by hand. If none is named, run the tests and linter
+and say that was your choice.
 
-- Read the repository's integration instructions first. Work from your own working copy, never someone else's.
-- Check that the tree is clean, the commit titles say what changed, and the full diff against the merge base is what
-  you intend. Resolve conflict markers, and read the callers of anything the conflict touched.
-- Squash or order commits onto the actual merge base. Shell and Git recipes that avoid common mistakes:
-  [references/shell-and-git.md](references/shell-and-git.md).
+## The work
 
-## A batch
+1. **Prepare.** Work from your own working copy. Check that the tree is clean, the commit titles say what changed, and
+   the full diff against the merge base is what you intend. Resolve conflict markers and read the callers of anything
+   the conflict touched. Rebase, merge or squash as the project does; with no convention, leave commits as they are.
+2. **Several changes at once:** start from one current base, and run a focused check on any shared interface before
+   the combined run ([references/several-changes.md](references/several-changes.md)).
+3. **Run the checks on the exact candidate** and read the complete output and exit status.
+4. **Verify the target branch.** The tested commit is an ancestor of it, the place that builds or deploys from it (a
+   checkout, a CI job, a server) has that commit, and the running process reports that version.
+5. **Clean up** what you created for the change.
 
-Start from one current base. Before combining inputs, record each one's revision and which other inputs it depends
-on (a test that exercises a layout change belongs with that change). When one input changes a shared interface or a
-caller, run a focused check or compile for that path before the combined gate. Keep commits identifiable so a failure
-can be isolated. If a repeatable failure sits in one input and the rest can land, drop that input and what depends on
-it, rebuild from the base and gate the new exact candidate.
+## Traps
 
-## The gate
+- A green retry with an unexplained first failure does not clear the checks: keep the first failed log and explain it
+  ([run-tests](../run-tests/SKILL.md)).
+- Test ancestry with the explicit commit: `git merge-base --is-ancestor <sha> <branch>`. Run with `HEAD` from a
+  checkout of that branch, it compares the branch with itself.
+- A long-running process keeps its old code until it restarts: ask the process or the served artifact for its version
+  before saying "live". A notebook or script nobody reruns has nothing to restart: say "merged", not "live".
+- After a rebase, compare with the previous candidate (`git range-diff`) before trusting an earlier green run.
 
-Run the gate on the exact candidate and read its complete output and exit status. A green retry with an unexplained
-first failure does not clear it: keep the first failed log and explain it ([run-tests](../run-tests/SKILL.md)).
+## Done when
 
-## Verify what reached main
+The report gives the merged commit you checked and the running version as two separate facts, with the scope, the test
+results and any first failure. A public release continues in [ship-release](../ship-release/SKILL.md).
 
-- The tested commit is an ancestor of the main branch: `git merge-base --is-ancestor <sha> main` with the explicit
-  commit. Running it with `HEAD` from the main checkout compares main with itself.
-- The checkout that launchers, builds or deployments read has that commit.
-- A long-running process keeps its old code until it restarts. Before saying something is live, ask the running
-  process or the served artifact for its version.
+## Read more
 
-Report the merged commit you checked and the running version as two separate facts, with the scope, the test results
-and any first failure. Use [ship-release](../ship-release/SKILL.md) for a public release.
-
-## Clean up
-
-Remove your finished working copy when the tested revision is reachable from main, the tree is clean, no running
-process or open handoff needs it, and the evidence is somewhere durable. Record the path and revision with the
-evidence, use `git worktree remove <path>` from outside that checkout, and keep a branch or tag for any revision
-people still cite. If work remains there, keep it attached to an active task. A clean checkout whose revision never
-reached main is retired in the same message that reports its result, or the message says why it stays.
+- [references/shell-and-git.md](references/shell-and-git.md): when scripting the merge or running git commands that
+  change things.
+- [references/several-changes.md](references/several-changes.md): when landing a batch of changes together.
+- [references/cleaning-up.md](references/cleaning-up.md): when removing a checkout, branch or scratch files afterwards.

@@ -12,12 +12,4 @@ These are the common rules. Check each against your platform's documentation bef
   transiently: retry with a short back-off and keep the old file meanwhile.
 - **Network and synced folders.** Atomic rename and locking guarantees are weaker or different. Prefer a local
   temporary directory and a documented sync boundary.
-- **Databases.** If you already have one, use a transaction instead of building the patterns above.
-
-## Failure injection checklist
-
-- Disk full on the temporary write, on the sync, and on the rename.
-- Process killed between the temporary write and the rename; between the rename and cleanup.
-- Two writers started within the same millisecond; the second one is stale.
-- Read-only destination; destination path that does not exist; path with spaces and non-ASCII characters.
-- A very large file, so the write takes long enough to interrupt on purpose.
+- **Databases.** If you already have one, use a transaction instead of building the patterns in the main skill.

@@ -1,52 +1,48 @@
 ---
 name: plan-architecture
-description: Plans a new software layer, data format, tool or substantial refactor by choosing where each rule lives, how callers share behaviour, where module boundaries go and which checks the change needs. Use when designing a new module or format, adding a second kind of something, splitting a large module, renaming a concept, or when the same rule is copied in several places.
+description: Plans where each rule lives and where module boundaries go for a new layer, data format, tool or refactor. Use when designing a new module or format, adding a second kind of something, splitting a large module, renaming a concept, or when the same rule is copied in several places.
 ---
 
 # Plan architecture
 
-Most structural trouble is a rule that lives in two places, or a boundary drawn before anyone used it. Plan so that
-each rule has one owner, callers go through it, and the next real extension is cheap.
+Most structural trouble is a rule that lives in two places, or a boundary drawn before anyone used it. Plan so each
+rule has one owner, callers go through it, and the next real extension is cheap. For a small script a paragraph in your
+reply is enough.
 
-## One owner per rule
+## The work
 
-- Give each rule one owner that has enough information to enforce it. Validate sizes and ranges at the model boundary,
-  not in each screen. Choose the owner of an input stream when it starts and keep it until it ends.
-- Route every real caller through the rule and test the callers, not only the rule.
-- Fix a bug where its rule lives. Move callers that copy the behaviour to the owner and delete the copies.
-- A shared component owns its sizing, drawing, keyboard behaviour and accessibility. The command or document behind it
-  owns the edit and its undo. A catalogue that renders the production components in every state (rest, hover, press,
-  focus, disabled, high contrast, long labels) turns drift into a visible failure.
-- When bypassing the shared component is wrong, add a lint with a deliberate counter-example that must fail it, and
-  measure what the lint costs in the gate. Each legitimate exception gets a written reason.
+- **One owner per rule**, with enough information to enforce it. Validate sizes, ranges and formats where data enters
+  the system (the request schema, the loader). Choose the owner of an input stream (a request, a connection, a drag)
+  when it starts and keep it until it ends.
+- **Route every real caller through the owner.** Fix a bug where its rule lives; move callers that copy the behaviour
+  to the owner and delete the copies.
+- **Change all callers at once** and delete the superseded path in the same change. A rename changes public
+  identifiers too (routes, flags, config keys, event names, column and saved-field names).
+- **Name by role**, not after the first user, machine or vendor ([write-clean-code](../write-clean-code/SKILL.md)).
+- **Record the decision** where the project records architecture; if nowhere, add a short dated note to the README.
+  If the options differ in ways that matter to whoever decides, settle that first with
+  [decide-with-evidence](../decide-with-evidence/SKILL.md), if installed.
 
-## When a second kind arrives
+## Traps
 
-List what both kinds must expose (bounds, rendering input, durable state, memory cost). Use an enum for a few
-distinct behaviours, and a shared declaration for many entries with one contract. Keep specialised operations local.
-Let tools ask what an object can do rather than listing its types.
+- To stop callers bypassing a shared building block (a UI component, an API client), add an automated check (a lint
+  rule, a search in CI, a test) with a deliberate violation that must fail it. Measure what it costs in the project's
+  checks, and write down the reason for each exception. A page or test table that renders the block in every state (for
+  a UI: rest, hover, focus, disabled, long labels) turns drift into a visible failure.
+- When shared data changed, exercise reload, recovery, rollback and export, whichever apply
+  ([make-saves-durable](../make-saves-durable/SKILL.md)).
+- Historical notes and refusal fixtures may legitimately name old versions.
 
-## Where to cut modules
+## Done when
 
-Split large modules by responsibility and move their tests with them. A separate package or crate has to earn its
-boundary, by independent use or by measured build improvement. Sketch the next real extension, or try it on a branch,
-and count the unrelated rules it forces you to touch. Add an abstraction or a plugin contract when real callers need
-it, not before. Record the decision where the project records architecture.
+The plan names: reference outputs or saved fixtures that protect behaviour across the change; a concrete input or
+interleaving that could break the boundary, run through the real path for each kind; the cost of any new lint or
+mutation check; and where the decision is recorded. Performance targets, if any:
+[measure-performance](../measure-performance/SKILL.md).
 
-## Change all callers at once
+## Read more
 
-Switch every caller to the new contract and delete the superseded path in the same change. When the shared data
-changed, exercise reopen, recovery, undo and export. Historical notes and refusal fixtures may name old versions.
-A rename changes identifiers as well as labels (action, menu and preset ids, saved field names). Whether old
-identifiers are still read is a policy decision: [references/compatibility-policy.md](references/compatibility-policy.md).
-
-## Checks the plan names
-
-- Known reference outputs or saved fixtures that protect behaviour across the change.
-- A concrete input or interleaving that could break the boundary, run through the real path for each kind.
-- The cost of any new lint or mutation gate.
-- Data: [make-saves-durable](../make-saves-durable/SKILL.md). Performance policy:
-  [measure-ui-latency](../measure-ui-latency/SKILL.md). Review of the result: [review-changes](../review-changes/SKILL.md).
-
-If the question is open and the options differ in ways that matter to the owner, settle it first with
-[decide-with-evidence](../decide-with-evidence/SKILL.md).
+- [references/kinds-and-boundaries.md](references/kinds-and-boundaries.md): when a shared building block is involved,
+  a second kind of something arrives, or a large module may need splitting.
+- [references/compatibility-policy.md](references/compatibility-policy.md): when a rename or format change raises the
+  question whether old identifiers or files are still read.

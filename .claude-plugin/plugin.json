@@ -1,7 +1,7 @@
 {
   "name": "work-skills",
-  "description": "Twenty-six skills for everyday engineering work that has to be checked: delegating, handing off, fixing, reviewing, testing, measuring, releasing, documenting, privacy and UI design, each with its evidence step.",
-  "version": "0.1.0",
+  "description": "Short skills for planning, writing, fixing, testing and releasing software, plus docs, privacy and design. Each covers one job and says what proves it is done.",
+  "version": "0.2.0",
   "author": { "name": "compoodment" },
   "homepage": "https://github.com/compoodment/work-skills",
   "repository": "https://github.com/compoodment/work-skills",

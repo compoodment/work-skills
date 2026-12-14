@@ -1,56 +1,51 @@
 ---
 name: delegate-to-subagents
-description: Hands a self-contained piece of work to a subagent or helper agent, then checks what comes back before relying on it. Use when splitting work across agents, starting a helper on a fix, review, research sweep or test run, writing a brief for another agent, or when a helper's report arrives and needs verifying.
+description: Hands a bounded task to a helper agent with a brief it can finish alone, then verifies the report before relying on it. Use when splitting work across agents, starting a helper for a fix, review, research sweep or test run, writing a brief for another agent, or checking a helper's report.
 ---
 
 # Delegate to subagents
 
-A helper starts with an empty head. It knows only the brief, and you see only its summary. Both handoffs lose detail,
-so the brief carries the task and the check carries the trust.
+A helper knows only its brief, and you see only its report. Use the helpers, models and limits you were given; an
+example here grants no permission to start, stop or change anything.
 
-## Decide whether to delegate
+## Decide
 
-- Delegate bounded work whose result you can check: read-only sweeps, independent fixes, research, test or
-  screenshot runs. Keep decisions, and anything outward-facing (push, publish, post a message), for yourself unless
-  the helper was explicitly assigned it.
-- A repeatable count is a script, not a helper.
-- Split by evidence, not by size. Work that reads the same code and is proven by one verification run goes to one
-  helper. Separate decisions and unrelated code go to separate helpers.
-- Use a cheaper model for a bounded read-only sweep and a stronger one for a hard bug or a review before a merge.
-- Check shared limits first (memory, one-at-a-time test runners, rate limits, spend). The number of helpers is rarely
-  the real limit.
+- Delegate bounded work whose result you can check. Keep decisions and anything outward-facing (push, publish, post)
+  unless the helper was assigned it. A repeatable count is a script, not a helper.
+- One helper per piece of evidence: work proven by one run goes to one helper; unrelated code and separate decisions
+  go to separate helpers.
+- If you choose the model: lighter for a read-only sweep, stronger for a hard bug or a review before landing.
+  Shared limits (memory, a one-job-at-a-time runner, rate limits) usually cap the helper count.
 
-## Write the brief
+## The brief
 
-Write it like a handoff to a colleague who has not seen the conversation.
+1. **Goal** in the requester's words, with what is already decided or ruled out.
+2. **Where it works.** An editing helper gets its own copy of the code (checkout, branch, scratch database) from a
+   named base, and the files it owns; two helpers never edit the same file. A read-only reviewer uses `git show REV:path`
+   or `git diff`, never a checkout in a shared copy. Name start points by symbol and revision, not line number.
+3. **Limits.** No push, post or merge unless assigned. Stop only processes it started, by process ID. No windows or
+   heavy jobs on your own machine unless the task needs that screen.
+4. **Proof.** The failure reproduced through the real entry point, then passing, by the smallest check that proves it;
+   one focused run per slice.
+5. **Boundary cases**, concrete. Examples: a file replaced while a dialog about it is open; a request retried while
+   the first still runs; an input with zero rows.
+6. **Report shape.** About ten lines (revisions, pass lines, what is left) plus a longer file with cause, fix,
+   red-then-green output, what it could not test, open questions.
+7. **Before reporting:** bring the work up to the base and show the diff touches only its files.
 
-1. **Goal**, in the requester's own words, plus what is already decided or ruled out so the helper does not reopen it.
-2. **Where it works.** An editing helper gets its own working copy and branch, made from the exact base commit, and
-   the files it owns. Two helpers never edit the same files. A read-only reviewer reads a named revision with
-   `git show` or `git diff` and never checks one out in a shared working copy. Name start points by symbol and
-   revision, not by line number.
-3. **Limits.** No pushing, posting or merging unless assigned. It stops only processes it started, by process ID,
-   never by a name pattern.
-4. **Proof.** For a bug fix: the failure reproduced through the real entry point, then passing, by the smallest check
-   that proves it. One focused run at the end of its slice, not one per edit.
-5. **Boundary cases for this change**, named concretely: a project replaced mid-dialog, a release and a new press in
-   the same frame, two windows reading one setting. Not a checklist to fill in.
-6. **Report shape.** About ten lines (revisions, pass lines, what is left), and a longer file with the cause, the fix
-   with file and line, the red-then-green output, what it could not reproduce or test, and open questions.
-7. **Before reporting:** rebase onto the named base, confirm the base is an ancestor of HEAD, and show that the diff
-   against the base touches only its files.
+## Traps
 
-## When the report comes back
+- A helper test where the real path could not run is a gap, not a pass.
+- A pass line must name the revision you will ship.
+- Judge the diff, not the helper's adjectives.
 
-Read it as a claim.
+## Done when
 
-- Open the evidence. Check that the pass line names the revision you will ship and that the diff is only its files.
-- A "helper test" where the real path could not run is a stated gap, not a pass.
-- Rerun the key check yourself. Verify helper claims against the diff, not against the helper's adjectives.
-- Send risky changes to a second reviewer with the facts ([review-changes](../review-changes/SKILL.md)). Send
-  follow-up fixes back to the same helper, which keeps its context, with the review's points quoted.
-- Fold temporary work-in-progress commits into the reviewed change before it is merged.
-- Tell the requester what landed in plain words. Never relay a result you have not checked.
+You opened the evidence, reran the key check yourself, and told the requester only what you verified. Fixes go back to
+the same helper with the review's points quoted. Work-in-progress commits are folded into the reviewed change; a
+risky change gets a second review ([review-changes](../review-changes/SKILL.md)).
 
-For read-only audits and sweeps, see [references/read-only-sweeps.md](references/read-only-sweeps.md). For why each
-rule exists, see [references/why-each-rule.md](references/why-each-rule.md).
+## Read more
+
+- [references/read-only-sweeps.md](references/read-only-sweeps.md): when the helper only audits or sweeps.
+- [references/why-each-rule.md](references/why-each-rule.md): when a rule above seems too strict.

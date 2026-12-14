@@ -1,18 +1,18 @@
 # Writing the changelog entry
 
-Write the dated entry with the release candidate. Start from the exact previous public version and the source and
-artifact about to ship. Read the changes between those points alongside the guides and the tested workflows. For a
+Write the dated entry with the release candidate (or, in a project that keeps no changelog file, the release notes).
+Start from the exact previous public version and the source and artifact about to ship. Read the changes between those points alongside the guides and the tested workflows. For a
 rewrite, compare the old and new workflows directly: describe what the rewrite carries forward once, then name the
 capabilities, defaults and behaviour that actually changed. For a first public release, describe what someone can use
 in that build.
 
 ## What to look for
 
-- What people can create, edit, open, export or automate, including new tools and meaningful changes to existing
-  controls.
+- What people can now do: create, open, export, call or automate something new, and meaningful changes to existing
+  controls, commands or endpoints.
 - How people find and use features: shortcuts, accessibility, clearer errors, changes to ordinary workflows.
-- What becomes faster or more reliable: saved work, recovery, slow or constrained devices. Give numbers only when
-  the comparison names the workload, the versions and the test conditions.
+- What becomes faster or more reliable: saved work, recovery, slow or constrained devices or servers. Give numbers
+  only when the comparison names the workload, the versions and the test conditions.
 - Which platforms, install routes, formats, defaults or terms change. Explain removals and changes that need action,
   with a way to keep using old work when one exists.
 

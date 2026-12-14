@@ -1,59 +1,37 @@
 ---
 name: hand-off-work
-description: Hands work to another person or agent, or hands it back to the requester, so the receiver can continue without asking - recording who does a later task before promising it, naming the checkout, base commit, what is ready, what was run and what is limited, and closing each point as delivered, decided or transferred. Use when handing off, promising something for later, saying something is done or live, or closing a task with several points.
+description: Hands work to another person or agent, to the requester, or to your own next session so the receiver can continue without asking - where the work is, what is ready, what was run, what is limited, what comes next. Use when handing off, passing a task on, ending a session with work left, or saying something is ready for someone else.
 ---
 
 # Hand off work
 
-A handoff fails when the receiver has to rediscover what the sender knew. A promise fails when nobody is recorded as
-the one who keeps it. Both are fixed by writing four facts down at the time.
+A handoff fails when the receiver has to rediscover what the sender knew. The receiver may be a teammate, another
+agent, the requester, or you in a later session with no memory.
 
-## Before promising "later"
+## Write down
 
-Record who does it, what starts it, and a link to the evidence, in a place that outlives the conversation: a to-do, an
-issue, a scheduled reminder. Then cite that record in what you said. "I'll look at it later" with no owner and no
-trigger is a lost item. A task that waits on something becomes a recorded item with the wait as its trigger; it does
-not stay as an open claim that looks like active work.
+- **Where:** the branch, commit or files (with their date if there is no version control), and the base you started
+  from. Say if the base has moved since.
+- **Ready** and **not ready.**
+- **Run:** the command, the revision and the result, with the line that shows it. **Not run:** what was not tried and
+  why. This is the receiver's most useful line: empty usually means untested.
+- **Limits:** known gaps, assumptions, things left alone, data used.
+- **Next:** the next action, who takes it and what starts it.
 
-## A handoff names
+Keep it in the task record or a file in the project, not only in a chat message that scrolls away.
+Template: [references/handoff-template.md](references/handoff-template.md).
 
-- **Where:** the checkout, branch or commit, and the base revision you started from. Record the base at the start and
-  check it at the handoff; if the base moved, say so.
-- **What is ready**, and what is not.
-- **What was run**, on which revision, with the result. See below.
-- **What is limited:** known gaps, cases not tried, things you chose not to touch.
-- **How to continue:** the next action and who takes it.
+## Traps
 
-A template is in [references/handoff-template.md](references/handoff-template.md).
+- Before handing over, run the cheapest check that could prove your claim wrong, with the inputs the receiver will
+  use, and again when an input changes. A neighbouring property does not count: a build that compiles does not show
+  that the file opens.
+- Check the real state, not old to-do text: look in the code, the branch and the thread before calling an item open,
+  stale or finished. A plan or an open to-do is pending, not done.
+- Sending is not transferring. The item stays open under your name until the receiver names it theirs in their own
+  tracking ([track-work](../track-work/SKILL.md)).
+- "Merged" and "running" are different facts ([merge-changes](../merge-changes/SKILL.md)).
 
-## Run the cheapest check that could disprove it
+## Done when
 
-Before a handoff, or before an expensive run, take the cheapest check that could prove your claim wrong, and run it
-with the inputs the receiver will use. Run it again when an input changes. A check of a neighbouring property does not
-count: that the build compiles does not show that the file opens.
-
-## An item stays yours until the receiver says it is theirs
-
-Sending a message is not a transfer. Until the receiver names the item as theirs in their own tracking, keep it open
-under your name and keep an eye on it.
-
-## Before you say done or live
-
-- Check the real state, not the to-do text, which is old. Look in the code, the main branch and the thread for the
-  thing itself before telling someone an item is open, stale or finished, or before closing it on someone's word.
-- "Merged" and "running" are different facts. Report both: the commit you checked on the main branch, and the version
-  the running process or the served artifact reports ([merge-changes](../merge-changes/SKILL.md)).
-- A plan or an open to-do is pending, not done. Say what is verified and what still needs work.
-
-## Close each point as one of three things
-
-- **Delivered:** a commit on the main branch or a check that passed, named.
-- **Decided:** the owner's words, written where they are used.
-- **Transferred:** a named owner and a record they hold.
-
-A checklist row is none of these. When a request had numbered points, walk the numbers at the end and give each one
-its outcome and where it is written, before closing the request. A point that never became an item cannot be caught
-by any later check, so enter each point as an item when it is raised.
-
-For the way to talk with the requester while doing this, see
-[coordinate-with-teammates](../coordinate-with-teammates/SKILL.md).
+The receiver can start from the note alone. You read it as them before sending.

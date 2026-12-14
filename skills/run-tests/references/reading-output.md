@@ -1,7 +1,7 @@
 # Reading test output cheaply
 
-Every line you pull into the conversation is paid for again on each later step. In one long session, tool output was
-about eighty times the size of the human-written messages around it. Read less, and read the right part.
+Every line you pull into the conversation is paid for again on each later step, and tool output usually dwarfs the
+written messages around it. Read less, and read the right part.
 
 ## Before running
 

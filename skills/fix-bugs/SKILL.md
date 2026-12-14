@@ -1,39 +1,48 @@
 ---
 name: fix-bugs
-description: Reproduces a concrete defect, proves its cause, finds the other callers and siblings that share it, fixes it once at the source and verifies the fix on the real entry point. Use when a bug is reported, a test fails for an unknown reason, a previous fix did not hold, or before claiming something is fixed.
+description: Fixes a reported bug at its root cause and proves it. Use when something is broken, wrong, slow or intermittent, a test fails for an unknown reason, a fix did not hold, or before saying "fixed".
 ---
 
 # Fix bugs
 
-Read the project's recorded decisions before changing behaviour. Keep approved features, data and documented behaviour
-unless they are the defect, and ask before removing a feature. Similar failures can have separate causes.
+Fix the cause once, where the rule lives, and prove it on the path people use.
 
-1. **Capture the case.** The exact action, expected result, actual result, version, environment and starting state.
-   Read earlier fixes for the same area. Keep several plausible causes open until each is checked.
-2. **Reproduce and find the first wrong decision.** Run the failing case on the current code before editing anything.
-   Find the first wrong value or state, then explain why the failing input reaches it, why a working input does not,
-   and what changed. For timing or load problems, reproduce under the same load rather than on an idle machine.
-3. **Find everything that shares the cause.** Shared helpers, duplicated rules, real callers, sibling screens and
-   pages. Check the original path, one sibling that shares the rule, and one that is meant to behave differently.
-   Fix the cause once, where the rule lives.
-4. **One focused fix, one check.** Commit the fix with the check that proves it. Run the changed tests and the
-   project's required gate, then verify the running version and its behaviour, not only the source.
-5. **Report what the person sees.** The cause, the paths fixed, before and after proof, and what still needs proof.
+## The work
 
-## Before you say "fixed"
+1. **Capture the case:** the exact action, expected and actual result, version, environment and starting state (data,
+   settings, time). Read earlier fixes for the area and the project's recorded decisions (design notes, issues,
+   history). Keep approved behaviour unless it is the defect, and ask before removing a feature.
+2. **Reproduce on the current code before editing.** Find the first wrong value or state, and explain why the failing
+   input reaches it and a working input does not. Keep several causes open until each is checked; similar failures can
+   have separate causes. Reproduce timing or load problems under the same load.
+3. **Find everything that shares the cause:** helpers, duplicated rules, every real caller, and siblings that use the
+   same rule (other endpoints, screens, jobs, commands, notebook cells). Check the original path, one sibling that
+   shares the rule and one that is meant to differ. Fix the cause once, at the source.
+4. **Keep the fix and its check together** (one commit, if you commit). Run the changed tests and the project's
+   required checks ([run-tests](../run-tests/SKILL.md)), then verify what people actually run: the deployed service,
+   the installed app, the script as invoked.
+5. **Report** the cause, the paths fixed, the before and after proof, and what still needs proof.
 
-- Run the exact proving command fresh. Read its full output and its exit status.
-- Make sure the check can fail: it should be red on the old code, or with the defect reproduced in a fixture.
-- Verify a helper's claim against the diff and a run of your own.
-- Keep the bug open if the original case, an affected sibling, the live version or preserved behaviour is unverified,
-  and say which.
+## Traps
 
-## When it repeats
+- The bug may be in the data, not the code. Make the code report the bad input, and ask whoever owns the data to correct
+  it; do not guess the right value.
+- A check that cannot fail proves nothing. It must be red on the old code, or on the defect reproduced in a fixture.
+- A passing run proves only what it ran. Ask which revision it ran on, which entry point it used, and whether the same
+  command failed before the fix.
+- Another agent's or person's claim of "fixed" is unverified until you have checked it against the diff and a run of
+  your own.
 
-Read [references/examples.md](references/examples.md) when a bug keeps coming back, a timing test measures the wrong
-event, or a tool writes somewhere unexpected.
+## Done when
 
-## Related
+You ran the proving command fresh, read its full output and exit status, and verified the original case, an affected
+sibling, the running version and the preserved behaviour. Otherwise the bug stays open; say which part is unverified.
 
-[run-tests](../run-tests/SKILL.md) covers choosing and reading checks, and
-[review-changes](../review-changes/SKILL.md) covers a second look before the fix lands.
+## Read more
+
+- [references/examples.md](references/examples.md): when a bug keeps coming back, a timing test measures the wrong
+  event, a result differs between runs, or a tool writes somewhere unexpected.
+
+## Credit
+
+The verify-before-claiming discipline is shaped by the verification guidance in obra/superpowers (MIT).

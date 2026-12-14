@@ -15,12 +15,13 @@ Anything pushed stays in history. Check before the first push, not after.
 
 ## Order
 
-1. Stage the candidate in a disposable copy of the public history, not in the private repository.
+1. If the repository is private or mixed, stage the candidate in a disposable copy of the public history, not in the
+   private repository.
 2. Run the checks there. Read the final file list.
-3. Test a fresh clone of the candidate on a clean machine.
-4. Only then push, with the owner's go.
+3. Test a fresh clone of the candidate in a clean environment (a new directory, a container or a spare machine).
+4. Only then push, with the go of whoever owns the release.
 
 ## If something leaks
 
 If it is not pushed yet, fix it and run the checks again. If it is already public, treat the secret as compromised
-(rotate it) and decide with the owner whether to rewrite history. Rewriting public history is the owner's call.
+(rotate it) and decide with whoever owns the project whether to rewrite history. That is their call, not yours.
