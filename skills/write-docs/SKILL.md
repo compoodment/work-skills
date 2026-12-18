@@ -1,6 +1,6 @@
 ---
 name: write-docs
-description: Writes and restructures a project's documentation (README, docs pages, setup and runbook pages, agent instruction files such as AGENTS.md or CLAUDE.md) so a newcomer understands it, each fact has one home and nothing private reaches a public repository. Use when creating, changing, splitting or checking any doc, documenting a service, script or folder, or before a repository goes public.
+description: Writes and restructures a project's documentation (README, docs pages, setup and runbook pages, agent instruction files such as AGENTS.md or CLAUDE.md) so a newcomer understands it, each fact has one home and nothing private reaches a public repository. Use when creating, changing, splitting or checking any doc, documenting a service, script or folder, or before a repository goes public. For a new repository layout use start-repo. For skill instructions use write-a-skill.
 ---
 
 # Write docs
@@ -48,7 +48,7 @@ and the public checklist is clean.
 ## Read more
 
 - [references/public-checklist.md](references/public-checklist.md): before a repository goes public, and on every commit.
-- [references/restructuring.md](references/restructuring.md): when splitting, merging or moving docs.
+- [references/restructuring.md](references/restructuring.md): when choosing where facts belong, splitting pages or moving docs.
 
 ## Credit
 

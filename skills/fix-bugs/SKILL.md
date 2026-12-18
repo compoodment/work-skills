@@ -1,6 +1,6 @@
 ---
 name: fix-bugs
-description: Fixes a reported bug at its root cause and proves it. Use when something is broken, wrong, slow or intermittent, a test fails for an unknown reason, a fix did not hold, or before saying "fixed".
+description: Fixes a reported bug at its root cause and proves it. Use when something is broken, wrong, slow or intermittent, a test fails for an unknown reason, a fix did not hold, or before saying "fixed". For a requested change to intended behaviour, use the normal feature workflow.
 ---
 
 # Fix bugs
@@ -18,7 +18,9 @@ Fix the cause once, where the rule lives, and prove it on the path people use.
    have separate causes. Reproduce timing or load problems under the same load.
 3. **Find everything that shares the cause:** helpers, duplicated rules, every real caller, and siblings that use the
    same rule (other endpoints, screens, jobs, commands, notebook cells). Check the original path, one sibling that
-   shares the rule and one that is meant to differ. Fix the cause once, at the source.
+   shares the rule and one that is meant to differ. Trace each path before sharing a fix. Check stored
+   values too. A corrected writer can leave existing records broken. Test both a fresh record and one saved
+   before the fix, and get approval for any required data repair.
 4. **Keep the fix and its check together** (one commit, if you commit). Run the changed tests and the project's
    required checks ([run-tests](../run-tests/SKILL.md)), then verify what people actually run: the deployed service,
    the installed app, the script as invoked.

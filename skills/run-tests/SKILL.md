@@ -1,6 +1,6 @@
 ---
 name: run-tests
-description: Chooses and runs the project's checks for a change, reads the output cheaply and reports what a pass proves. Use when asked to run tests, check behaviour, verify a fix, reproduce a flaky test or report test results.
+description: Chooses and runs the project's checks for a change, reads the output cheaply and reports what a pass proves. Use when asked to run tests, check behaviour, verify a fix, reproduce a flaky test or report test results. For redesigning a slow suite use speed-up-tests.
 ---
 
 # Run tests
@@ -30,7 +30,9 @@ only what they prove.
 ## Traps
 
 - A successful exit can hide an empty selection. Check the count and confirm the intended cases ran. If none ran,
-  correct the selection before reporting a pass.
+  correct the selection before reporting a pass. Enable the runner’s empty-selection error where available.
+- For a split suite, compare collected case IDs with the full list. A duplicate can hide an omission even when
+  totals match. Check intentional repeats separately and reject unknown section names.
 - A quiet run can still be working. Check progress before intervening and respect the project's time limits.
 - Keep the first failed log. Before retrying, record what failed and why, or say the cause is unknown. An unexplained
   failure stays open after a passing retry.

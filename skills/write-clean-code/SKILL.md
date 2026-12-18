@@ -1,6 +1,6 @@
 ---
 name: write-clean-code
-description: Writes and changes code, scripts and configuration so that someone other than the first user can read, extend and reuse it. Use when writing or changing code, when naming a function, module, setting, command, file, message or data field, and when asked to clean up or generalise code.
+description: Writes and changes code, scripts and configuration so that someone other than the first user can read, extend and reuse it. Use when writing or changing code, when naming a function, module, setting, command, file, message or data field, and when asked to clean up or generalise code. For module boundaries alone use plan-architecture.
 ---
 
 # Write clean code
@@ -27,7 +27,8 @@ move the specific part out into a setting.
 | `OpenAiTranscriber` used by callers (app) | `Transcriber`; `OpenAiTranscriber` is one adapter |
 
 Before finishing, search what you wrote or touched for the first setup's names (users, hosts, vendors, folders,
-tickets, hard-coded paths, channel ids, branch names). Check nearby callers too. Rename shared code and move setup
+tickets, hard-coded paths, channel ids, branch names). Include untracked files. For a command or field rename,
+check scheduled jobs, importers, saved data and callers in other projects. Record any consumer you cannot verify. Rename shared code and move setup
 details to configuration.
 
 **Fail visibly.** Stop on bad input with a message naming what failed and what to do. Never swallow an error or invent

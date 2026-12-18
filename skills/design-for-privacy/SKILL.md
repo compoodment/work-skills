@@ -1,6 +1,6 @@
 ---
 name: design-for-privacy
-description: Applies privacy by default when an app, site, service, bot or dataset collects, stores, logs, sends or shows data about people - maps where their data passes, keeps only named fields, avoids plain IP addresses, previews what leaves the machine, limits retention, keeps secrets out. Use when building or changing reports, logs, counters, support intake, update checks, accounts, bots, datasets or any network feature, or when privacy is raised.
+description: Applies privacy by default when an app, site, service, bot or dataset collects, stores, logs, sends or shows data about people - maps where their data passes, keeps only named fields, avoids plain IP addresses, previews what leaves the machine, limits retention, keeps secrets out. Use when building or changing reports, logs, counters, support intake, update checks, accounts, bots, datasets or any network feature, or when privacy is raised. For writing the notice alone use write-privacy-notices.
 ---
 
 # Design for privacy
@@ -34,7 +34,10 @@ reason to change it: [references/defaults-to-edit.md](references/defaults-to-edi
 
 ## Traps
 
-- Every fallback path: an error handler or crash hook can record more than the normal path.
+- Simulate an unavailable counter with invented input. Inspect the error log and any retry queue for raw requests.
+- Check expiry against the oldest retained snapshot’s timestamp. Missed backups can make a fixed count cover
+  more time than promised. Verify with a disposable restore and record who handles expired copies.
+- A support alias can share an inbox. Confirm the scope with its owner before applying any deletion rule.
 - Allowlist named fields. Keep referrers, query strings, cookies, authorization headers, client hints, language and
   form text out of logs; use fixed error codes where a diagnostic would copy a request or someone's text.
 - Trimming the home folder to `~` leaves project and file names behind: treat those as personal.
