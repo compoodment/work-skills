@@ -1,6 +1,6 @@
 ---
 name: track-work
-description: Records tasks, follow-ups and promises in the tracker the project already uses, or as one Markdown note per task when it has none, with phase, priority, blockers, a reason and a checklist. Use when planning or starting work, when you find a limitation, shortcut or deferred bug, when you promise something for later, or when closing a task or a request with several points.
+description: Records tasks, follow-ups and promises in the tracker the project already uses, or as one Markdown note per task when it has none, with phase, priority, blockers, a reason and a checklist. Use when planning or starting work, when you find a limitation, shortcut or deferred bug, when you promise something for later, or when updating a task. Use reconcile-requests to audit delivery.
 ---
 
 # Track work
@@ -45,9 +45,9 @@ item linking it (`- [x] handed to [[Follow-up title]]`), so the trail is visible
 
 ## Promises and several points
 
-Before you say "later", create the item (who does it, what starts it, a link to the evidence). Give each point of a
-multi-point request its own item when it is raised, and at the end close each as delivered, decided or transferred:
-[references/promises-and-closing.md](references/promises-and-closing.md).
+Before you say "later", create the item (who does it, what starts it, a link to the evidence). Give each point its
+own item as it comes up. Before closing, check the original requests against the result
+([reconcile-requests](../reconcile-requests/SKILL.md)). Keep gaps open.
 
 ## Traps
 

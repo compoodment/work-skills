@@ -1,6 +1,6 @@
 ---
 name: adapt-skills
-description: Fits a set of skills written by others to the current project - choosing which to install, collecting the facts they look up into one "Project facts" section of the project's own instructions, and settling conflicts with existing rules. Use when a skill pack has just been added, when a skill asks for something the project does not say, or when asked to adapt, trim or update skills.
+description: Fits a set of skills written by others to the current project - choosing which to install, collecting the facts they look up into one "Project facts" section of the project's own instructions, and settling conflicts with existing rules. Use when a skill pack has just been added, when a skill asks for something the project does not say, or when asked to adapt, trim or update a pack. Use write-a-skill to author a workflow.
 ---
 
 # Adapt skills

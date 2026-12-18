@@ -1,6 +1,6 @@
 ---
 name: offer-design-options
-description: Shows a visible choice (layout, logo, colour, wording) as a few real options on one page, each as it will really look, with one recommendation and an easy way to answer. Use when a design question has more than one good answer, when asked for options or mockups first. For an approved mockup, use match-reference.
+description: Shows a visible choice (layout, logo, colour, wording) as a few real options on one page, each as it will really look, with one recommendation and an easy way to answer. Use when a design question has more than one good answer or when asked for options or mockups first. For an approved mockup, use match-reference.
 ---
 
 # Offer design options

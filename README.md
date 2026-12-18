@@ -1,6 +1,6 @@
 # work-skills
 
-28 short Agent Skills for building and running software with an AI agent: planning, writing and fixing code, testing,
+31 short Agent Skills for building and running software with an AI agent: planning, writing and fixing code, testing,
 releasing, docs, privacy and design. Each one covers one job and says what proves that the job is done.
 
 They are written for any project: alone or in a team, an app, a website, a bot, a script or a notebook. They work in any
@@ -27,7 +27,7 @@ own; a link to another skill only helps if you installed that one too.
 
 ## Make them yours
 
-You don't need all 28. Pick the ones for work you really do, then ask your agent:
+You don't need all 31. Pick the ones for work you really do, then ask your agent:
 
 > Use adapt-skills to fit these skills to this project.
 
@@ -48,6 +48,7 @@ rules disagree, your rules win.
 
 | Skill | What it does |
 |---|---|
+| [reconcile-requests](skills/reconcile-requests/SKILL.md) | Checks every request against the delivered work and identifies what remains open. |
 | [track-work](skills/track-work/SKILL.md) | Keeps tasks, follow-ups and promises in one tracker, or as one Markdown note per task. |
 | [decide-with-evidence](skills/decide-with-evidence/SKILL.md) | Settles an open choice by research and measurement, and records the outcome. |
 | [delegate-to-subagents](skills/delegate-to-subagents/SKILL.md) | Hands a task to a helper agent with a brief it can finish alone, then checks the report. |
@@ -70,6 +71,7 @@ rules disagree, your rules win.
 
 | Skill | What it does |
 |---|---|
+| [run-a-trial](skills/run-a-trial/SKILL.md) | Compares alternatives on the same work and checks the results before recommending one. |
 | [run-tests](skills/run-tests/SKILL.md) | Finds and runs the right checks, and keeps the first failure. |
 | [speed-up-tests](skills/speed-up-tests/SKILL.md) | Makes a slow suite or CI faster without losing coverage. |
 | [replay-user-flows](skills/replay-user-flows/SKILL.md) | Goes through whole workflows the way a person would and shrinks any failure. |
@@ -86,6 +88,7 @@ rules disagree, your rules win.
 
 | Skill | What it does |
 |---|---|
+| [write-a-skill](skills/write-a-skill/SKILL.md) | Turns a repeatable job into a skill and tests which requests should activate it. |
 | [write-docs](skills/write-docs/SKILL.md) | Docs a newcomer can follow, with each fact in one place and nothing private in public. |
 | [design-for-privacy](skills/design-for-privacy/SKILL.md) | Decides what a project may collect, log, send and keep about people. |
 | [write-privacy-notices](skills/write-privacy-notices/SKILL.md) | Writes a privacy page from facts checked on the real system. |
@@ -117,7 +120,7 @@ permission.
 - **One layout:** what it is for, the work, Traps, Done when, Read more, Credit. Leave out what doesn't apply.
 - **Calm, exact wording.** Say what to do and why. Keep "never" for real harm.
 - The folder name equals `name`. The front matter holds only `name` and `description`, which says what the skill does
-  and "Use when ...".
+  and "Use when ...". Test one request that should select the skill and a similar one it should skip.
 - No personal names, machine names, paths or quotes from private conversations.
 
 ## Licence

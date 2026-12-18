@@ -1,6 +1,6 @@
 ---
 name: decide-with-evidence
-description: Settles an open design or architecture choice with evidence - reads what is already decided, splits the research into questions, measures instead of opining, compares findings critically, and records one dated report and the outcome. Use when a decision is open, when asked to research, compare options or "what do you think", or when a point in a long discussion must be settled.
+description: Settles an open design or architecture choice with evidence - reads what is already decided, splits the research into questions, measures instead of opining, compares findings critically, and records one dated report and the outcome. Use when a decision is open, when asked to research or recommend an option, or when a point in a long discussion must be settled. Use run-a-trial for a side-by-side experiment.
 ---
 
 # Decide with evidence
@@ -15,8 +15,8 @@ the first agreement without anyone attacking it. "The owner" below means whoever
 2. **Split into numbered questions.** If several people or helpers research ([delegate-to-subagents](../delegate-to-subagents/SKILL.md)),
    split by area but have each answer every question, so answers compare.
 3. **Measure under real conditions** (real hardware, real data volume, real load) and say where each number came from.
-   Examples: the same action measured on a virtual display and a real one differed several-fold; a query that is
-   instant on 100 rows crawls on 10 million.
+   When you can try the options, set the success criteria first and compare each with the current method on the
+   same work ([run-a-trial](../run-a-trial/SKILL.md)).
 4. **Look at the closest existing implementation**, in your project or another, and say what you take from it. Copy
    code only when it is small, a good fit and its licence allows it; keep its copyright and licence notice.
 5. **Check each other's findings** and write down what you could not read (a site that refused, a missing file).
