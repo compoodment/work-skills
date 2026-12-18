@@ -14,7 +14,8 @@ only what they prove.
   CI configuration, Makefile or package scripts. If none is written down, use the language's usual runner (`go test
   ./...`, `pytest`, `npm test`, `cargo test`, or a notebook run top to bottom in a fresh kernel), say that you chose
   it, and offer to record it.
-- **Run the checks for the changed behaviour first,** then the whole suite, with the real entry point's smoke check
+- **Run the checks for the changed behaviour first,** then the required suite (the full suite unless the project
+  has verified a narrower selection). Include its safety checks and the real entry point's smoke check
   (start the program, call the endpoint, run the script).
 - **A new regression check** must catch the symptom on the code from before the fix, or on the defect reproduced in
   the fixture: keep that red-then-green result.
@@ -28,6 +29,9 @@ only what they prove.
 
 ## Traps
 
+- A successful exit can hide an empty selection. Check the count and confirm the intended cases ran. If none ran,
+  correct the selection before reporting a pass.
+- A quiet run can still be working. Check progress before intervening and respect the project's time limits.
 - Keep the first failed log. Before retrying, record what failed and why, or say the cause is unknown. An unexplained
   failure stays open after a passing retry.
 - Reproduce the original conditions: load, order, timing. For races, wait on an observable event or use a fake clock
@@ -43,7 +47,6 @@ path.
 
 ## Read more
 
-- [references/reading-output.md](references/reading-output.md): when a run fails or its output is long (output costs
-  again on every later call; a bare `tail` can miss the cause).
+- [references/reading-output.md](references/reading-output.md): when a run goes quiet, fails or has long output.
 - [speed-up-tests](../speed-up-tests/SKILL.md): when the suite is slow. [fix-bugs](../fix-bugs/SKILL.md): when you
   need the cause of a failure.

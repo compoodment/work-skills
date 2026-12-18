@@ -11,7 +11,8 @@ Fix the cause once, where the rule lives, and prove it on the path people use.
 
 1. **Capture the case:** the exact action, expected and actual result, version, environment and starting state (data,
    settings, time). Read earlier fixes for the area and the project's recorded decisions (design notes, issues,
-   history). Keep approved behaviour unless it is the defect, and ask before removing a feature.
+   history). If the result matches a recorded decision, cite it and explain the behaviour. Confirm a change of intent
+   before altering it. Ask before removing a feature.
 2. **Reproduce on the current code before editing.** Find the first wrong value or state, and explain why the failing
    input reaches it and a working input does not. Keep several causes open until each is checked; similar failures can
    have separate causes. Reproduce timing or load problems under the same load.
@@ -25,6 +26,8 @@ Fix the cause once, where the rule lives, and prove it on the path people use.
 
 ## Traps
 
+- A workaround can restore service while the defect remains. After an authorised intervention, verify recovery
+  and track the defect until the original case passes without the workaround.
 - The bug may be in the data, not the code. Make the code report the bad input, and ask whoever owns the data to correct
   it; do not guess the right value.
 - A check that cannot fail proves nothing. It must be red on the old code, or on the defect reproduced in a fixture.

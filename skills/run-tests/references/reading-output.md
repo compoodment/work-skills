@@ -13,6 +13,11 @@ written messages around it. Read less, and read the right part.
 - Redirect full output to a file and print the path. Keep the exit status: `cmd > run.log 2>&1; echo $?`.
 - When piping through a filter, keep the command's own status (for example `set -o pipefail` or `${PIPESTATUS[0]}`).
 
+Compare two observations far enough apart for a step to finish. Look for completed cases, new output or a changing
+checkpoint. A repeating log line can hide a loop. If nothing advances, check which step is waiting and what it needs
+(a lock, input, a free runner). Record the last progress and any limit reached. Elapsed time alone is no reason to
+stop a run. Follow the project's rules for timeouts and permission to intervene.
+
 ## After a failure
 
 1. The exit status and the summary line (counts of passed, failed, skipped).

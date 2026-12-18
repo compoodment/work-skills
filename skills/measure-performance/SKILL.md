@@ -23,9 +23,9 @@ were given.
 - Label where each number came from (virtual or real display, fresh profile or warm cache, local or remote). They can
   differ several-fold: one first-drag measurement was about 300 ms on a virtual display and about 50 ms on a real one.
 - Do not call a run "cold" unless you flushed the caches.
-- Realistic-size runs can write gigabytes. Delete the exports, partial files and caches you created the same day, once
-  the report has the numbers, and nothing else. Run heavy ones on a machine that does not need the screen or capacity
-  you are working on.
+- Realistic-size runs can write gigabytes. Once the report has the numbers, move only your own disposable
+  exports, partial files and caches to the trash that day if authorised. Report anything left behind.
+  Run heavy tests where they will leave the screen and capacity you need free.
 
 ## Done when
 

@@ -8,7 +8,8 @@ project uses, once all of these hold:
 - no running process or open handoff needs it;
 - the evidence is somewhere durable.
 
-Then:
+For ordinary scratch files, confirm the paths and permission to remove them. Move them to the trash so a mistake
+can be undone. If trash is unavailable, keep them and report their location unless another method was approved.
 
 - Record the path and revision with the evidence, and keep a branch or tag for any revision people still cite.
 - If you made the checkout with `git worktree`, remove it with `git worktree remove <path>` from outside it, rather than deleting the folder by hand, so the repository's bookkeeping stays right.
