@@ -1,6 +1,6 @@
 # work-skills
 
-31 short Agent Skills for building and running software with an AI agent: planning, writing and fixing code, testing,
+32 short Agent Skills for building and running software with an AI agent: planning, writing and fixing code, testing,
 releasing, docs, privacy and design. Each one covers one job and says what proves that the job is done.
 
 They are written for any project: alone or in a team, an app, a website, a bot, a script or a notebook. They work in any
@@ -27,7 +27,7 @@ own; a link to another skill only helps if you installed that one too.
 
 ## Make them yours
 
-You don't need all 31. Pick the ones for work you really do, then ask your agent:
+You don't need all 32. Pick the ones for work you really do, then ask your agent:
 
 > Use adapt-skills to fit these skills to this project.
 
@@ -43,6 +43,7 @@ rules disagree, your rules win.
 | Skill | What it does |
 |---|---|
 | [adapt-skills](skills/adapt-skills/SKILL.md) | Fits these skills to your project: which to install, and one place for your own facts. |
+| [start-repo](skills/start-repo/SKILL.md) | Starts or audits a repository with open-source, private and public download templates. |
 
 ### Planning and working together
 
