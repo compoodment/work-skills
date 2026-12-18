@@ -1,12 +1,12 @@
 ---
 name: offer-design-options
-description: Shows a visible choice (layout, logo, colour, wording) as a few real options on one page, each as it will really look, with one recommendation and an easy way to answer; then builds the pick and compares the build to the mockup. Use when a design question has more than one good answer, when asked for options or mockups first, or when building a design that was picked.
+description: Shows a visible choice (layout, logo, colour, wording) as a few real options on one page, each as it will really look, with one recommendation and an easy way to answer. Use when a design question has more than one good answer, when asked for options or mockups first. For an approved mockup, use match-reference.
 ---
 
 # Offer design options
 
-People choose better from pictures than from descriptions. Show real options before building, then build the pick and
-check that the build looks like it.
+People choose better from pictures than from descriptions. Show the differences that matter before anyone commits
+to building a design.
 
 ## Make the options
 
@@ -27,25 +27,17 @@ check that the build looks like it.
 One quiet HTML page with a dated name, or the images alone where you cannot host a page; the message has one line per
 option, the recommendation and how to answer: [references/option-page.md](references/option-page.md).
 
-## After the pick
-
-Record the decision with the person's wording and the reason, where the project keeps decisions. Then build it.
-
 ## Traps
 
-- Build the look, not only the behaviour. A feature shipped without the mockup's thumbnails, tags and details is not
-  what was agreed.
-- Apply the pick everywhere at once from one source of values (a brand page, tokens, a theme); never hand-copy values.
+A recommendation can look like approval. Leave the product unchanged until the person chooses and authorises
+the work.
 
 ## Done when
 
-A screenshot of the real build sits beside the mockup with every difference listed, each fixed or accepted. "Does it
-look like what we agreed?" is answered with that side-by-side, not a yes
-([references/build-the-pick.md](references/build-the-pick.md)). Matching a recording or an existing screen rather than
-a pick: [match-reference](../match-reference/SKILL.md).
+The person can compare the options at their intended size and answer by label. Once they choose, record the
+exact combination and the reason where the project keeps decisions. Keep the chosen mockup with it.
 
 ## Read more
 
-- [references/option-page.md](references/option-page.md): when building the page and writing the message.
-- [references/build-the-pick.md](references/build-the-pick.md): when comparing a build to a mockup, and for capture
-  mistakes that look like gaps.
+- [references/option-page.md](references/option-page.md) when building the page and writing the message.
+- [match-reference](../match-reference/SKILL.md) when asked to build an approved design.

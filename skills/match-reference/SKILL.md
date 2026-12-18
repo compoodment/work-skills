@@ -1,6 +1,6 @@
 ---
 name: match-reference
-description: Matches an effect, animation, page or screen to a reference (a screen recording, screenshots, a live page or app, a design file) until it is a faithful replica, by comparing the same input at the same size and changing one thing at a time. Use when asked to make something look or behave like a reference, to compare against it, or to add the effects a reference shows.
+description: Matches an effect, animation, page or screen to a reference (a screen recording, screenshots, a live page or app, a design file) until it is a faithful replica, by comparing the same input at the same size and changing one thing at a time. Use when asked to make something look or behave like a reference, to compare against it, or to add the effects a reference shows, or to build an approved mockup. Use offer-design-options while the choice is open.
 ---
 
 # Match a reference
@@ -8,6 +8,10 @@ description: Matches an effect, animation, page or screen to a reference (a scre
 Matching is measurement, not impression. Pull frames or captures, write down what you see and how sure you are, render
 yours on the same input, and close the gap one variable at a time. Copy the look and behaviour, not the reference's
 assets, code or text, unless its licence allows it.
+
+For an approved design, check the recorded combination first. Apply it everywhere from one source of values
+(a theme or shared styles). Include details such as thumbnails and tags. Compare the build with the chosen mockup
+and fix every difference or get it accepted. See [capture checks](references/build-the-pick.md).
 
 ## The work
 
@@ -36,10 +40,10 @@ saved beside a dated report and linked in one summary per finished batch, with t
 not put next to the reference at the same size: compare the way a reader would, with the sheet, not your memory.
 
 Start with the effects the requester cares most about, until they are replicas, then the rest.
-Building a design that was picked from options, not matched to a reference: [offer-design-options](../offer-design-options/SKILL.md).
 
 ## Read more
 
+- [references/build-the-pick.md](references/build-the-pick.md) when checking an approved mockup against a build.
 - [references/distortions.md](references/distortions.md): before the first comparison.
 - [references/practicalities.md](references/practicalities.md): when extracting frames, timing renders, or when the
   effect is stored in saved work.

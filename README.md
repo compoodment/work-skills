@@ -94,12 +94,12 @@ rules disagree, your rules win.
 
 | Skill | What it does |
 |---|---|
-| [offer-design-options](skills/offer-design-options/SKILL.md) | Shows real options as pictures with one recommendation, then builds the pick. |
+| [offer-design-options](skills/offer-design-options/SKILL.md) | Shows real options as pictures with one recommendation and records the choice. |
 | [design-clean-ui](skills/design-clean-ui/SKILL.md) | Simplifies a screen so the person's work leads, without hiding what it can do. |
 | [remove-ai-look](skills/remove-ai-look/SKILL.md) | Removes generic, machine-made choices and invented claims. |
 | [review-ui-motion](skills/review-ui-motion/SKILL.md) | Checks that motion has a reason, never moves the layout and finds the bad frame. |
 | [stress-test-ui](skills/stress-test-ui/SKILL.md) | Tries a screen with the worst real content and conditions. |
-| [match-reference](skills/match-reference/SKILL.md) | Matches a look or effect to a recording, screenshot or live page, side by side. |
+| [match-reference](skills/match-reference/SKILL.md) | Matches a look or effect to an approved mockup, recording, screenshot or live page, side by side. |
 
 ## Safety
 
