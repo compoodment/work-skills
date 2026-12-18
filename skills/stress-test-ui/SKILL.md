@@ -1,6 +1,6 @@
 ---
 name: stress-test-ui
-description: Tries a screen, page, chart or component with the worst real content and conditions before it ships - long, empty or huge values, narrow and zoomed views, both colour schemes, keyboard only - and fixes what breaks. Use for app windows, dialogs, lists, site pages and choice pages, or when a layout overflows, jumps, is cut off or breaks on someone's phone or desktop.
+description: Tries a screen, page, chart or component with the worst real content and conditions before it ships - long, empty or huge values, narrow and zoomed views, both colour schemes, keyboard only - and fixes what breaks. Use for app windows, dialogs, lists, site pages and choice pages, or when a layout overflows, jumps, is cut off or breaks on someone's phone or desktop. Use when testing layout resilience. For animation timing alone use review-ui-motion.
 ---
 
 # Stress-test UI
@@ -9,6 +9,10 @@ Layouts get checked with tidy sample data and break on real content: a long chec
 button covers a long command, words break at hyphens, a hover clip makes a grid jump.
 
 ## Try the content
+
+Use a test copy with invented data matching real patterns. Combine extremes in one fixture so they compete
+for space. Try two titles differing only at the end beside the widest count and a slow panorama. Check both
+remain distinct inside the narrowest real container. Repeat with a missing picture, then normal content.
 
 - **Text:** the longest real value (file names, paths, names, commands, checksums, URLs), a one-character one, an
   empty one, and one with emoji, accents or non-Latin script.

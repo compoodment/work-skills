@@ -1,6 +1,6 @@
 ---
 name: review-ui-motion
-description: Reviews and builds motion in an app or site (animations, clips, hover effects, scroll entrances, transitions) so each has a reason, never jumps or blocks, respects reduced motion and stays fast, and finds the bad frame by plotting frame-to-frame differences. Use when adding or changing motion, when something feels glitchy, jumpy, flickery or slow, or before shipping a page or screen that moves.
+description: Reviews and builds motion in an app or site (animations, clips, hover effects, scroll entrances, transitions) so each has a reason, never jumps or blocks, respects reduced motion and stays fast, and finds the bad frame by plotting frame-to-frame differences. Use when adding or changing motion, when something feels glitchy, jumpy, flickery or slow, or before shipping a page or screen that moves. For page loading costs alone use measure-performance.
 ---
 
 # Review UI motion
@@ -21,6 +21,11 @@ This checks how motion behaves, not how much there is: the project decides the a
 - **Reduced motion** (the system setting): content appears at once and still, and nothing stays hidden waiting for an
   entrance. A sign of running work (spinner, progress) keeps moving, since a frozen one reads as a hang.
 - **Nothing meant to enter is visible before its entrance, and nothing stays hidden if the script fails.**
+
+## Scroll-driven motion
+
+Link each effect to its trigger, start and end positions and controlling function. Run the
+[scroll checks](references/scroll.md) for entrances and effects tied to page position.
 
 ## Traps
 

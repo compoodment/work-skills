@@ -1,6 +1,6 @@
 ---
 name: measure-performance
-description: Measures how quickly something responds (a screen, page, API call or command) and whether a change is a real improvement. Use when asked to make something faster or smoother, compare devices or setups, choose a quality tier for slow devices, or prove or disprove a performance claim.
+description: Measures how quickly something responds (a screen, page, API call or command) and whether a change is a real improvement. Use when asked to make something faster or smoother, compare devices or setups, choose a quality tier for slow devices, or prove or disprove a performance claim. For scroll behaviour alone use review-ui-motion.
 ---
 
 # Measure performance
@@ -17,6 +17,9 @@ were given.
    inputs belong in unit tests of behaviour.
 3. Run short interactions and sustained repeated ones. Run with and without tracing to learn its cost.
 4. Compare against a baseline you have measured against itself first (an A/A run).
+
+For site loads and scroll stutter, use the [browser comparison](references/site-performance.md)
+to separate network, script and drawing costs.
 
 ## Traps
 

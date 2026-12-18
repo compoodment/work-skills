@@ -1,6 +1,6 @@
 ---
 name: remove-ai-look
-description: Strips generic, machine-made choices from a page, screen, report or copy (marketing-sounding wording, badges and cards everywhere, gradients and glows, emoji icons, invented claims) while keeping looks the owner approved. Use when something looks or sounds AI-generated, generic or bloated, for a polish pass, or before shipping a new agent-built screen. If asked why it looks AI, diagnose first and change nothing until asked.
+description: Strips generic, machine-made choices from a page, screen, report or copy (marketing-sounding wording, badges and cards everywhere, gradients and glows, emoji icons, invented claims) while keeping looks the owner approved. Use when something looks or sounds AI-generated, generic or bloated, for a polish pass, or before shipping a new agent-built screen. If asked why it looks AI, diagnose first and change nothing until asked. For matching an approved design use match-reference.
 ---
 
 # Remove the AI look
@@ -10,6 +10,8 @@ new page or screen as a whole, words included. Layout, controls and clutter:
 [design-clean-ui](../design-clean-ui/SKILL.md).
 
 ## The work
+
+Limit edits to the requested words or visuals. Preserve legal text, voice, section order and features.
 
 1. **Approved looks are exempt.** A look the owner (whoever decides how the product looks) chose stays, even where a
    sign below calls it a tell. Mention the overlap in one line; do not fix it.
@@ -31,6 +33,8 @@ Cut before shipping:
 - a field named by its label, placeholder and hint at once.
 
 Keep real labels, accessible names, real state and the steps someone needs.
+For charts, name the comparison period behind each change. For errors, keep the recovery step.
+Trace each status badge to the state that drives it before deciding whether to cut it.
 
 ## Traps
 
@@ -41,7 +45,9 @@ Keep real labels, accessible names, real state and the steps someone needs.
 
 ## Done when
 
-Every item above was checked, nothing real was removed, and the screen has one idea that belongs to this product.
+Compare before and after at laptop and phone widths, then in greyscale. Can readers still tell states apart?
+Check control names in the accessibility tree and protected wording in the diff. Show each changed string
+in context and flag unverifiable claims. If nothing needs cutting, leave the page alone.
 
 ## Read more
 
