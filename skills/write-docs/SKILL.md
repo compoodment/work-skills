@@ -41,7 +41,9 @@ The project's existing layout wins over the defaults below.
 
 ## Done when
 
-A newcomer can follow it, every link resolves, each fact appears once, and the public checklist is clean.
+Follow the instructions from the stated starting directory. Check links, paths and who owns each step. Try setup and
+recovery on disposable data where permitted. Report any steps you could only read through. Each fact appears once
+and the public checklist is clean.
 
 ## Read more
 

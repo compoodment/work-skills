@@ -7,9 +7,9 @@
 | Config key | `ubuntu_laptop_proxy` | `proxy_url` |
 | Command | `deploy-to-eu-server` | `deploy --target <name>`; the host is in the target's config |
 | Module | `gpt4_summariser.py` | `summariser.py`, with the model name a setting |
-| Data field | `johns_phone` | `contact_phone` |
+| Data field | `founders_phone` | `contact_phone` |
 | Event or message | `slack_message_received` in shared code | `chat_message_received`, with `source: slack` |
-| File | `fix-ticket-4812.md`, `notes-for-maria.md` | `retry-policy.md`, `onboarding-notes.md` |
+| File | `fix-ticket-4812.md`, `notes-for-first-hire.md` | `retry-policy.md`, `onboarding-notes.md` |
 | Test | `test_works_on_dev_box` | `test_reads_config_from_environment` |
 | Class | `OfficeRouterMonitor` | `NetworkMonitor`, router address in configuration |
 | Constant | `MAIN_BRANCH = "main"` hard-coded in release code | `release_branch` read from the project's settings |
@@ -31,10 +31,12 @@
 ## Finding offenders
 
 Before finishing, list the names of this setup (your own user and host names, vendors, project and folder names, ticket
-prefixes, the current branch name) and search for them in the files you changed, then in the neighbouring code:
+prefixes, the current branch name). Review changed names first. From the repository root, search tracked files for
+the same patterns and your home directory. These examples print only file names. Replace the sample terms with yours.
 
 ```sh
-git diff --name-only | xargs grep -n -i -E 'alice|garage|acme|ticket-[0-9]+|/home/'
+git grep -ilE 'garage|dev_box|ticket-[0-9]+' -- .
+git grep -lF -e "$HOME/" -- .
 ```
 
 Also read the names you added in `git diff`: each function, module, setting, command, file, message and data field.

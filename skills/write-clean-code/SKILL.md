@@ -21,13 +21,14 @@ move the specific part out into a setting.
 
 | Named for one setup | Named for its role |
 |---|---|
-| `send_alices_weekly_report()` (web service) | `send_report(recipient, schedule)`; Alice is data |
+| `send_founders_weekly_report()` (web service) | `send_report(recipient, schedule)` with the recipient in data |
 | `backup_to_garage_nas.sh` (script) | `backup.sh`, target in `BACKUP_TARGET` |
 | `post_to_dev_channel()` (chat bot) | `post_to_channel(channel_id)`; the channel is a setting |
 | `OpenAiTranscriber` used by callers (app) | `Transcriber`; `OpenAiTranscriber` is one adapter |
 
 Before finishing, search what you wrote or touched for the first setup's names (users, hosts, vendors, folders,
-tickets, hard-coded paths, channel ids, branch names). Each hit in code is a rename or a move to configuration.
+tickets, hard-coded paths, channel ids, branch names). Check nearby callers too. Rename shared code and move setup
+details to configuration.
 
 **Fail visibly.** Stop on bad input with a message naming what failed and what to do. Never swallow an error or invent
 a default. A background job that stops must tell someone (a message, a non-zero exit, an alert).
@@ -49,7 +50,7 @@ Small units, logging, comments and scale: [references/everyday-rules.md](referen
 
 ## Done when
 
-The search found no setup-specific names left in code, changed behaviour has a test that fails without it or a shown
+The search found no misplaced names in shared code, changed behaviour has a test that fails without it or a shown
 run ([run-tests](../run-tests/SKILL.md)), and the docs you made wrong are updated. A version bump or changelog applies
 only where the project has them ([ship-release](../ship-release/SKILL.md)).
 
